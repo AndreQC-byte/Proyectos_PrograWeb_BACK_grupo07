@@ -1,0 +1,42 @@
+const express = require('express');
+const cors = require('cors');
+const { notFound, errorHandler } = require('./middlewares/errorHandler');
+
+const app = express();
+
+// Configuración de CORS (permite peticiones desde el frontend en Vite / Vercel)
+const corsOptions = {
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Ruta de salud / verificación del API
+app.get('/', (req, res) => {
+  res.json({
+    ok: true,
+    message: 'Mesa de Ayuda API funcionando correctamente',
+  });
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    status: 'UP',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Montar rutas de recursos aquí (por ejemplo):
+// app.use('/api/usuarios', require('./routes/usuario.routes'));
+// app.use('/api/tickets', require('./routes/ticket.routes'));
+
+// Middlewares de manejo de errores (siempre al final)
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;

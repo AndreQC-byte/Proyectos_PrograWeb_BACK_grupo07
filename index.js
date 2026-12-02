@@ -1,6 +1,6 @@
 require('dotenv').config();
 const app = require('./src/app');
-const { sequelize } = require('./src/models');
+const { sequelize } = require('./src/models/relaciones.js');
 
 const PORT = process.env.PORT || 3000;
 

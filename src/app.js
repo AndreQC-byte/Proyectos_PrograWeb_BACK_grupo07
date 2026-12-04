@@ -33,7 +33,8 @@ app.get('/api/health', (req, res) => {
 
 // Montar rutas de recursos aquí (por ejemplo):
 app.use('/api/catalogo', require('./routes/catalogo.routes'));
-// app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/usuarios', require('./routes/usuario.routes'));
 // app.use('/api/tickets', require('./routes/ticket.routes'));
 
 // Middlewares de manejo de errores (siempre al final)

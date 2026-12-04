@@ -23,7 +23,9 @@ class EncuestaRepository extends RepositoryBase {
     return await this.findAll({
       where: { usuarioId },
       include: [
-        ...(models.Ticket ? [{ model: models.Ticket, as: 'ticket', attributes: ['id', 'codigo', 'estado'] }] : []),
+        ...(models.Ticket
+          ? [{ model: models.Ticket, as: 'ticket', attributes: ['id', 'asunto', 'estado', 'fechaCierre', 'tecnicoAsignadoId', 'categoriaId'] }]
+          : []),
         { model: Categoria, as: 'categoria', attributes: ['id', 'nombre'] },
       ],
       order: [['createdAt', 'DESC']],

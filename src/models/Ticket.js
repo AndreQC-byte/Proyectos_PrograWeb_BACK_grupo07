@@ -1,64 +1,82 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Ticket = sequelize.define('ticket', {
+const Ticket = sequelize.define(
+  'Ticket',
+  {
     id: {
-        type: DataTypes.STRING(20),
-        primaryKey: true
+      type: DataTypes.STRING(20),
+      primaryKey: true,
     },
     asunto: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.STRING(200),
+      allowNull: false,
     },
     descripcion: {
-        type: DataTypes.TEXT,
-        allowNull: false
+      type: DataTypes.TEXT,
+      allowNull: false,
     },
     usuarioId: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     categoriaId: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     subcategoriaId: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     ambienteId: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     tecnicoAsignadoId: {
-        type: DataTypes.STRING,
-        allowNull: true
+      type: DataTypes.INTEGER,
+      allowNull: true,
     },
     prioridad: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: DataTypes.ENUM('Baja', 'Media', 'Alta', 'Crítica'),
+      allowNull: false,
+      defaultValue: 'Media',
     },
     estado: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        defaultValue: 'Abierto'
+      type: DataTypes.STRING(30),
+      allowNull: false,
+      defaultValue: 'Abierto',
     },
     fechaRegistro: {
-        type: DataTypes.DATE,
-        allowNull: false,
-        defaultValue: DataTypes.NOW
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
     },
     fechaAsignacion: {
-        type: DataTypes.DATE,
-        allowNull: true
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+    fechaCierre: {
+      type: DataTypes.DATE,
+      allowNull: true,
     },
     tiempoEsperadoHoras: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-    }
-}, {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 24,
+    },
+    notaAsignacion: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+    motivoPrioridad: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+  },
+  {
     tableName: 'tickets',
-    timestamps: false
-});
+    timestamps: false,
+  }
+);
 
 module.exports = Ticket;

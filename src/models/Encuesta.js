@@ -10,7 +10,7 @@ const Encuesta = sequelize.define(
       autoIncrement: true,
     },
     ticketId: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(20),
       allowNull: false,
       unique: true,
     },

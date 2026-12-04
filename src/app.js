@@ -32,9 +32,14 @@ app.get('/api/health', (req, res) => {
 });
 
 // Montar rutas de recursos aquí (por ejemplo):
+const colaRoutes = require('./routes/cola.routes.js');
+
 app.use('/api/catalogo', require('./routes/catalogo.routes.js'));
 app.use('/api/auth', require('./routes/auth.routes.js'));
-// app.use('/api/tickets', require('./routes/ticket.routes'));
+app.use('/api/cola', colaRoutes);
+app.use('/api/tickets', colaRoutes.routerTicketsCola);
+// TODO (HU-3): Montar ticket.routes.js aquí cuando esté culminada:
+// app.use('/api/tickets', require('./routes/ticket.routes.js'));
 app.use('/api/encuestas', require('./routes/encuesta.routes.js'));
 // Middlewares de manejo de errores (siempre al final)
 app.use(notFound);

@@ -120,7 +120,12 @@ class CatalogoRepository {
 
     return await this.tecnicosCategorias.findAll({
       where,
-      include: [{ model: Categoria, as: 'categoria', attributes: ['id', 'nombre'] }],
+      include: [
+        { model: Categoria, as: 'categoria', attributes: ['id', 'nombre'] },
+        ...(models.Usuario
+          ? [{ model: models.Usuario, as: 'tecnico', attributes: ['id', 'nombre', 'email', 'rol', 'activo'] }]
+          : []),
+      ],
       order: [['id', 'ASC']],
     });
   }

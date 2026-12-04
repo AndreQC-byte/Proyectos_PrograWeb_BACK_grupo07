@@ -1,31 +1,47 @@
 const RepositoryBase = require('./RepositoryBase');
-const models = require('../models/relaciones.js');
+const { Usuario } = require('../models/relaciones');
 
-const { Usuario } = models;
-
-/**
- * Repositorio para el módulo de Cuenta y acceso (HU-1).
- * Centraliza el acceso a Usuario utilizando RepositoryBase.
- */
-class UsuarioRepository {
+class UsuarioRepository extends RepositoryBase {
   constructor() {
-    this.usuarios = new RepositoryBase(Usuario);
+    super(Usuario);
   }
 
-  async buscarPorCorreo(correo) {
-    return await this.usuarios.findOne({ where: { correo } });
+  async buscarPorEmail(email) {
+    return await this.findOne({
+      where: { email: email.toLowerCase().trim() },
+    });
   }
 
-  async obtenerPorId(id) {
-    return await this.usuarios.findById(id);
+  async buscarPorIdSinPassword(id) {
+    return await this.findById(id, {
+      attributes: { exclude: ['passwordHash', 'codigoRecuperacion', 'expiracionRecuperacion'] },
+    });
   }
 
-  async crear(data) {
-    return await this.usuarios.create(data);
+  async registrarIntentoFallido(usuario, maxIntentos = 5, minutosBloqueo = 15) {
+    const nuevosIntentos = usuario.intentosFallidos + 1;
+    const datosActualizar = { intentosFallidos: nuevosIntentos };
+
+    if (nuevosIntentos >= maxIntentos) {
+      datosActualizar.bloqueadoHasta = new Date(Date.now() + minutosBloqueo * 60 * 1000);
+    }
+
+    return await usuario.update(datosActualizar);
   }
 
-  async actualizar(id, data) {
-    return await this.usuarios.update(id, data);
+  async reiniciarIntentos(id) {
+    return await this.update(id, {
+      intentosFallidos: 0,
+      bloqueadoHasta: null,
+    });
+  }
+
+  async listarPorRol(rol) {
+    return await this.findAll({
+      where: { rol, activo: true },
+      attributes: { exclude: ['passwordHash', 'codigoRecuperacion', 'expiracionRecuperacion'] },
+      order: [['nombre', 'ASC']],
+    });
   }
 }
 

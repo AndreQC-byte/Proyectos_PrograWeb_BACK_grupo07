@@ -10,17 +10,19 @@ const Usuario = sequelize.define(
       autoIncrement: true,
     },
     nombre: {
-      type: DataTypes.STRING(100),
+      type: DataTypes.STRING(120),
       allowNull: false,
     },
-    correo: {
+    email: {
       type: DataTypes.STRING(150),
       allowNull: false,
       unique: true,
-      validate: { isEmail: true },
+      validate: {
+        isEmail: true,
+      },
     },
-    password: {
-      type: DataTypes.STRING,
+    passwordHash: {
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     rol: {
@@ -42,10 +44,13 @@ const Usuario = sequelize.define(
       type: DataTypes.DATE,
       allowNull: true,
     },
-    debeCambiarPassword: {
-      type: DataTypes.BOOLEAN,
-      allowNull: false,
-      defaultValue: false,
+    codigoRecuperacion: {
+      type: DataTypes.STRING(20),
+      allowNull: true,
+    },
+    expiracionRecuperacion: {
+      type: DataTypes.DATE,
+      allowNull: true,
     },
   },
   {

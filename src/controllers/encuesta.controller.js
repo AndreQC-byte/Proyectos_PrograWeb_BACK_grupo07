@@ -27,7 +27,7 @@ const crearEncuesta = async (req, res, next) => {
       return res.status(404).json({ ok: false, message: 'Ticket no encontrado.' });
     }
 
-    if (ticket.usuarioId !== usuarioId) {
+    if (Number(ticket.usuarioId) !== Number(usuarioId)) {
       return res.status(403).json({
         ok: false,
         message: 'Solo el usuario creador del ticket puede responder la encuesta.',
@@ -54,7 +54,7 @@ const crearEncuesta = async (req, res, next) => {
     const nueva = await encuestaRepo.create({
       ticketId,
       usuarioId,
-      tecnicoId: ticket.tecnicoId || null,
+      tecnicoId: ticket.tecnicoAsignadoId || null,
       categoriaId: ticket.categoriaId || null,
       calificacion: puntaje,
       comentario: comentario ? comentario.trim() : null,

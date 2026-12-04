@@ -9,7 +9,7 @@ const TecnicoCategoria = require('./TecnicoCategoria');
 // TODO (Compañeros HU-1, HU-3, HU-5, HU-6): Importar sus modelos aquí: Iniciar las relaciones dentro del index.js o relaciones.js
 const Ticket = require('./Ticket');
 
-// const Usuario = require('./Usuario');
+const Usuario = require('./Usuario');
 // const Ticket = require('./Ticket');
 // const Bitacora = require('./Bitacora');
 // const Encuesta = require('./Encuesta');
@@ -38,4 +38,5 @@ module.exports = {
   Subcategoria,
   Ambiente,
   TecnicoCategoria,
+  Usuario,
 };

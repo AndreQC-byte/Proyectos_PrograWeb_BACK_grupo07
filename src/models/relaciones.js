@@ -9,11 +9,21 @@ const TecnicoCategoria = require('./TecnicoCategoria.js');
 // TODO (Compañeros HU-1, HU-3, HU-5, HU-6): Importar sus modelos aquí: Iniciar las relaciones dentro del index.js o relaciones.js
 const Ticket = require('./Ticket.js');
 const Encuesta = require('./Encuesta.js');
-
-// const Usuario = require('./Usuario');
-// const Ticket = require('./Ticket');
+const Usuario = require('./Usuario.js');
 // const Bitacora = require('./Bitacora');
-// const Encuesta = require('./Encuesta');
+
+// 1. Asociaciones HU-1 para los demas modulos
+Usuario.hasMany(TecnicoCategoria, {foreignKey: 'tecnicoId', as: 'especialidades'});
+TecnicoCategoria.belongsTo(Usuario, {foreignKey: 'usuarioId', as: 'tecnico'});
+
+Usuario.hasMany(Ticket, {foreignKey: 'usuarioId', as: 'ticketsCreados'});
+Ticket.belongsTo(Usuario, {foreignKey: 'usuarioId', as: 'creador'});
+
+Usuario.hasMany(Ticket, {foreignKey: 'tecnicoId', as: 'ticketsAsignados'});
+Ticket.belongsTo(Usuario, {foreignKey: 'tecnicoId', as: 'tecnico'});
+
+Usuario.hasMany(Encuesta, {foreignKey: 'usuarioId', as: 'encuestas'});
+Encuesta.belongsTo(Usuario, {foreignKey: 'usuarioId', as: 'usuario'});
 
 // 2. Asociaciones de HU-2
 Categoria.hasMany(Subcategoria, { foreignKey: 'categoriaId', as: 'subcategorias' });
@@ -37,7 +47,7 @@ Ticket.belongsTo(Ambiente, { foreignKey: 'ambienteId', as: 'ambiente'});
 Ticket.hasOne(Encuesta, {foreignKey: 'ticketId', as: 'encuesta'});
 Encuesta.belongsTo(Ticket, {foreignKey: 'ticketId', as: 'ticket'});
 
-Categoria.hasMany(Encuesta, {foreignKey: 'CategoriaId', as: 'encuestas'});
+Categoria.hasMany(Encuesta, {foreignKey: 'categoriaId', as: 'encuestas'});
 Encuesta.belongsTo(Categoria,{foreignKey: 'categoriaId', as: 'categoria'});
 
 module.exports = {
@@ -45,5 +55,5 @@ module.exports = {
   Categoria,
   Subcategoria,
   Ambiente,
-  TecnicoCategoria,Encuesta
+  TecnicoCategoria,Encuesta,Usuario,Ticket
 };

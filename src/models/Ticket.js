@@ -76,6 +76,22 @@ const Ticket = sequelize.define(
       type: DataTypes.TEXT,
       allowNull: true,
     },
+    motivoEspera: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+    fechaEstimadaRetorno: {
+      type: DataTypes.STRING(20),
+      allowNull: true,
+    },
+    solucion: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+    motivoReapertura: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
   },
   {
     tableName: 'tickets',

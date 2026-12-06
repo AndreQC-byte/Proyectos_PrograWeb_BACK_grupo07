@@ -59,6 +59,10 @@ const Ticket = sequelize.define(
       type: DataTypes.DATE,
       allowNull: true,
     },
+    fechaCancelacion: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
     tiempoEsperadoHoras: {
       type: DataTypes.INTEGER,
       allowNull: false,

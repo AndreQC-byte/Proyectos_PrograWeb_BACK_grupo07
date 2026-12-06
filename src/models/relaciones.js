@@ -7,6 +7,7 @@ const Subcategoria = require('./Subcategoria.js');
 const Ambiente = require('./Ambiente.js');
 const TecnicoCategoria = require('./TecnicoCategoria.js');
 const Ticket = require('./Ticket.js');
+const Bitacora = require('./Bitacora.js');
 const Encuesta = require('./Encuesta.js');
 
 // 1. Asociaciones HU-1 (Usuario)
@@ -18,6 +19,9 @@ Ticket.belongsTo(Usuario, { foreignKey: 'usuarioId', as: 'creador' });
 
 Usuario.hasMany(Ticket, { foreignKey: 'tecnicoAsignadoId', as: 'ticketsAsignados' });
 Ticket.belongsTo(Usuario, { foreignKey: 'tecnicoAsignadoId', as: 'tecnico' });
+
+Usuario.hasMany(Bitacora, { foreignKey: 'autorId', as: 'entradasBitacora' });
+Bitacora.belongsTo(Usuario, { foreignKey: 'autorId', as: 'autor' });
 
 Usuario.hasMany(Encuesta, { foreignKey: 'usuarioId', as: 'encuestas' });
 Encuesta.belongsTo(Usuario, { foreignKey: 'usuarioId', as: 'usuario' });
@@ -32,7 +36,7 @@ Subcategoria.belongsTo(Categoria, { foreignKey: 'categoriaId', as: 'categoria' }
 Categoria.hasMany(TecnicoCategoria, { foreignKey: 'categoriaId', as: 'tecnicosAsignados' });
 TecnicoCategoria.belongsTo(Categoria, { foreignKey: 'categoriaId', as: 'categoria' });
 
-// 3. Asociaciones Ticket con Catálogo
+// 3. Asociaciones HU-3 (Ticket con Catálogo)
 Categoria.hasMany(Ticket, { foreignKey: 'categoriaId', as: 'tickets' });
 Ticket.belongsTo(Categoria, { foreignKey: 'categoriaId', as: 'categoria' });
 
@@ -41,6 +45,10 @@ Ticket.belongsTo(Subcategoria, { foreignKey: 'subcategoriaId', as: 'subcategoria
 
 Ambiente.hasMany(Ticket, { foreignKey: 'ambienteId', as: 'tickets' });
 Ticket.belongsTo(Ambiente, { foreignKey: 'ambienteId', as: 'ambiente' });
+
+// 5. Asociaciones HU-5 (Atención y Bitácora)
+Ticket.hasMany(Bitacora, { foreignKey: 'ticketId', as: 'bitacora' });
+Bitacora.belongsTo(Ticket, { foreignKey: 'ticketId', as: 'ticket' });
 
 // 6. Asociaciones HU-6 (Encuestas)
 Ticket.hasOne(Encuesta, { foreignKey: 'ticketId', as: 'encuesta' });
@@ -57,5 +65,6 @@ module.exports = {
   Ambiente,
   TecnicoCategoria,
   Ticket,
+  Bitacora,
   Encuesta,
 };

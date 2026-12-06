@@ -5,8 +5,18 @@ const { notFound, errorHandler } = require('./middlewares/errorHandler');
 const app = express();
 
 // Configuración de CORS (permite peticiones desde el frontend en Vite / Vercel)
+const origenesPermitidos = (process.env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*',
+  origin: (origin, callback) => {
+    if (!origin || origenesPermitidos.includes('*') || origenesPermitidos.includes(origin.replace(/\/+$/, ''))) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 };
